@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h2, h3 { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Milk Supply & Distribution Details</h2>
+<p><strong>Customer Unique ID:</strong> {{ customer_unique_id }}</p>
+<p><strong>Date Range:</strong> {{ start_date }} to {{ end_date }}</p>
+
+<h3>Supplier Details</h3>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>AM Quantity</th>
+        <th>AM Fat %</th>
+        <th>PM Quantity</th>
+        <th>PM Fat %</th>
+    </tr>
+    {% for row in supplier_data %}
+    <tr>
+        <td>{{ row.date }}</td>
+        <td>{{ row.am_quantity }}</td>
+        <td>{{ row.am_fat }}</td>
+        <td>{{ row.pm_quantity }}</td>
+        <td>{{ row.pm_fat }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Distributor Details</h3>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>AM Quantity</th>
+        <th>AM Fat %</th>
+        <th>PM Quantity</th>
+        <th>PM Fat %</th>
+    </tr>
+    {% for row in distributor_data %}
+    <tr>
+        <td>{{ row.date }}</td>
+        <td>{{ row.am_quantity }}</td>
+        <td>{{ row.am_fat }}</td>
+        <td>{{ row.pm_quantity }}</td>
+        <td>{{ row.pm_fat }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

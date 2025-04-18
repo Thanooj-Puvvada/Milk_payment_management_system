@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        .total {
+            margin-top: 20px;
+            text-align: right;
+        }
+        .total th {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Supplier Payment Receipt</h2>
+<p>Customer ID: {{ customer_unique_id }}</p>
+<p>Period: {{ start_date }} to {{ end_date }}</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>AM Quantity</th>
+            <th>AM Fat %</th>
+            <th>AM Amount</th>
+            <th>PM Quantity</th>
+            <th>PM Fat %</th>
+            <th>PM Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in payment_data %}
+        <tr>
+            <td>{{ entry.date }}</td>
+            <td>{{ entry.am.quantity }}</td>
+            <td>{{ entry.am.fat }}</td>
+            <td>{{ entry.am.amount }}</td>
+            <td>{{ entry.pm.quantity }}</td>
+            <td>{{ entry.pm.fat }}</td>
+            <td>{{ entry.pm.amount }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="total">
+    <table>
+        <tr>
+            <th>Total AM Amount:</th>
+            <td>{{ total_am_amount }}</td>
+        </tr>
+        <tr>
+            <th>Total PM Amount:</th>
+            <td>{{ total_pm_amount }}</td>
+        </tr>
+        <tr>
+            <th>Grand Total:</th>
+            <td>{{ grand_total }}</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

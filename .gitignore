@@ -1,0 +1,16 @@
+# Ignore Python virtual environment
+venv/
+
+# Ignore Python bytecode
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+
+# Ignore React build files and dependencies
+frontend/node_modules/
+frontend/.env
+frontend/build/
+
+# Ignore Mac-specific files
+.DS_Store
