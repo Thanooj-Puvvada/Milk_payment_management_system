@@ -110,9 +110,9 @@ function Payments() {
           Back
         </button>
       </div>
-
-      <h2>Generate Payment</h2>
-
+      <div className="content">
+        <h1>Generate Payment</h1>
+      </div>
       <form onSubmit={handleSubmit}>
         <div>
           <label>Customer Unique ID:</label>

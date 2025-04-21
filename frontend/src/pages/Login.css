@@ -3,12 +3,21 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background: linear-gradient(to right, #e0f7fa, #ffffff); /* Light background gradient */
+}
+
+/* Login Page Wrapper */
+.login-page {
+    background-image: url('../assets/LoginBG.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100vw;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
 }
+
 
 /* Login Container */
 .login-container {
@@ -70,7 +79,7 @@ body {
     background-color: #004d40;
 }
 
-/* Forgot Password & Register Links */
+/* Extra Links */
 .extra-links {
     margin-top: 15px;
 }
