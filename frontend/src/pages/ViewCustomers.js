@@ -40,10 +40,11 @@ const ViewCustomers = () => {
           Back
         </button>
       </div>
+      <div className="container">
+        <h1>Customer Records</h1>
+      </div>
 
       <div className="page-container">
-        <header className="page-header">Customer Records</header>
-
         <div className="customers-list">
           <h2>All Customers</h2>
 
