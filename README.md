@@ -1,38 +1,34 @@
-# 🥛 Milk Payment Management System
+# Milk Payment Management System
 
-A full-stack web application developed to streamline milk collection and payment management for dairy businesses. The system automates daily milk collection records, calculates payments based on quantity and fat percentage, and manages suppliers, distributors, and customer information efficiently.
+## Overview
 
----
-
-## 📖 Project Overview
-
-The Milk Payment Management System is designed to replace manual record-keeping in dairy collection centers. It provides an organized platform for maintaining milk collection records, calculating payments, and generating reports, thereby improving accuracy and reducing administrative effort.
+The Milk Payment Management System is a full-stack web application developed to simplify milk collection and payment management for dairy businesses. The system records daily milk collection, maintains supplier and distributor information, calculates payments based on milk quantity and fat percentage, and generates payment reports.
 
 ---
 
-## ✨ Features
+## Features
 
-- 👤 Customer Management
-- 🚚 Supplier Management
-- 🏪 Distributor Management
-- 🥛 Daily Milk Collection Recording
-- 📊 Quantity and Fat Percentage Tracking
-- 💰 Automated Payment Calculation
-- 📅 Session-wise (AM/PM) Record Management
-- 📄 PDF Report Generation
-- 🔍 Search and View Records
-- ✏️ Add, Update, and Delete Records (CRUD Operations)
+- Customer Management
+- Supplier Management
+- Distributor Management
+- Daily Milk Collection Recording
+- Quantity and Fat Percentage Tracking
+- Automated Payment Calculation
+- Payment Report Generation
+- PDF Export
+- CRUD Operations
+- REST API Integration
 
 ---
 
-## 🛠 Tech Stack
+## Technology Stack
 
 ### Frontend
 - React.js
 - React Router
 - Axios
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
 
 ### Backend
@@ -42,13 +38,13 @@ The Milk Payment Management System is designed to replace manual record-keeping 
 ### Database
 - SQLite
 
-### Additional Libraries
+### Libraries
 - jsPDF
 - jsPDF-AutoTable
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 Milk_payment_management_system/
@@ -72,83 +68,56 @@ Milk_payment_management_system/
 
 ---
 
-## ⚙️ Installation
+## Installation
 
-### 1. Clone the Repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/Thanooj-Puvvada/Milk_payment_management_system.git
-```
-
-```bash
 cd Milk_payment_management_system
 ```
 
----
-
-## Backend Setup
-
-Create a virtual environment
+### Backend
 
 ```bash
 python -m venv venv
 ```
 
-Activate it
+Activate the virtual environment.
 
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Install dependencies
+Install dependencies.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run migrations
+Apply migrations.
 
 ```bash
 python manage.py migrate
 ```
 
-Start Django Server
+Run the Django server.
 
 ```bash
 python manage.py runserver
 ```
 
----
-
-## Frontend Setup
-
-Move to frontend directory
+### Frontend
 
 ```bash
 cd frontend
-```
-
-Install packages
-
-```bash
 npm install
-```
-
-Start React application
-
-```bash
 npm start
 ```
 
-The application will run at
+The frontend runs on:
 
 ```
 http://localhost:3000
 ```
 
-Backend API
+The backend API runs on:
 
 ```
 http://127.0.0.1:8000
@@ -156,49 +125,32 @@ http://127.0.0.1:8000
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-Add screenshots here after running the application.
+Include screenshots of:
 
-Example:
-
-- Login Page
-- Dashboard
-- Supplier Management
+- Home Page
 - Customer Management
+- Supplier Management
+- Distributor Management
 - Payment Report
 - PDF Generation
 
 ---
 
-## 🎯 Objectives
+## Future Enhancements
 
-- Digitize milk collection management.
-- Reduce manual calculation errors.
-- Automate payment calculations.
-- Maintain secure supplier and distributor records.
-- Improve operational efficiency for dairy businesses.
-
----
-
-## 🚀 Future Enhancements
-
-- User Authentication and Authorization
+- Authentication and Authorization
+- Role-Based Access Control
+- Monthly Analytics Dashboard
 - Online Payment Integration
-- SMS/Email Notifications
-- Dashboard Analytics
-- Monthly and Yearly Reports
-- Cloud Database Integration
-- Mobile Application
+- Email Notifications
+- Docker Deployment
+- Kubernetes Deployment
+- Cloud Database Support
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Puvvada Thanooj Karthikeya**
-
----
-
-## 📜 License
-
-This project is developed for academic and learning purposes.
