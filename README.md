@@ -125,18 +125,6 @@ http://127.0.0.1:8000
 
 ---
 
-## Screenshots
-
-Include screenshots of:
-
-- Home Page
-- Customer Management
-- Supplier Management
-- Distributor Management
-- Payment Report
-- PDF Generation
-
----
 
 ## Future Enhancements
 
@@ -145,8 +133,6 @@ Include screenshots of:
 - Monthly Analytics Dashboard
 - Online Payment Integration
 - Email Notifications
-- Docker Deployment
-- Kubernetes Deployment
 - Cloud Database Support
 
 ---
