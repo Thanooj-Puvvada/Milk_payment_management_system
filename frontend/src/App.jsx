@@ -15,6 +15,9 @@ import ViewDetails from "./pages/ViewDetails";
 import ViewByName from "./pages/ViewByName";
 import ViewByDate from "./pages/ViewByDate";
 import Payments from "./pages/Payments";
+import Settings from "./pages/Settings";
+import BulkEntry from "./pages/BulkEntry";
+import Advances from "./pages/Advances";
 import Home from "./pages/Home";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
@@ -40,6 +43,9 @@ const App = () => {
         <Route path="/view-by-name" element={<ProtectedRoute><ViewByName /></ProtectedRoute>} />
         <Route path="/view-by-date" element={<ProtectedRoute><ViewByDate /></ProtectedRoute>} />
         <Route path="/payments" element={<ProtectedRoute><Payments /></ProtectedRoute>} />
+        <Route path="/bulk-entry" element={<ProtectedRoute><BulkEntry /></ProtectedRoute>} />
+        <Route path="/advances" element={<ProtectedRoute><Advances /></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
       </Routes>
     </AuthProvider>
   );

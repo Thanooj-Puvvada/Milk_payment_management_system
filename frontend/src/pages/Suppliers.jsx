@@ -1,27 +1,38 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import './Suppliers.css';
+import React from "react";
+import ActionHub from "../components/ActionHub";
+import { GridIcon, PlusIcon, TrashIcon } from "../components/Icons";
 
-const Suppliers = () => {
-  return (
-    <div>
-      <div className="navbar">
-        <h1>Milk Payment Management System</h1>
-        <Link to="/dashboard" className="logout">Back</Link>
-      </div>
-
-      <div className="content">
-        <h1>Edit Supplier Details</h1>
-        <p>Please choose an action:</p>
-
-        {/* Actions (Add/Remove Supplier Details) */}
-        <div className="actions">
-          <Link to="/add_supplier" className="action-btn">Add Supplier Details</Link>
-          <Link to="/remove_supplier" className="action-btn">Remove Supplier Details</Link>
-        </div>
-      </div>
-    </div>
-  );
-};
+const Suppliers = () => (
+  <ActionHub
+    title="Suppliers"
+    subtitle="Add daily milk collection records or remove incorrect entries"
+    cards={[
+      {
+        to: "/add_supplier",
+        title: "Add Supplier Entry",
+        description: "Log AM/PM milk quantity and fat percentage for a supplier.",
+        cta: "Add supplier entry",
+        icon: PlusIcon,
+        tone: "blue",
+      },
+      {
+        to: "/remove_supplier",
+        title: "Remove Supplier Entry",
+        description: "Delete a supplier collection entry by ID, date, and session.",
+        cta: "Remove entry",
+        icon: TrashIcon,
+        tone: "rose",
+      },
+      {
+        to: "/bulk-entry",
+        title: "Bulk Session Grid",
+        description: "Enter AM/PM quantities and fat % for all suppliers on one screen.",
+        cta: "Open bulk grid",
+        icon: GridIcon,
+        tone: "teal",
+      },
+    ]}
+  />
+);
 
 export default Suppliers;

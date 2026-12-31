@@ -4,45 +4,69 @@
     <style>
         body {
             font-family: Arial, sans-serif;
+            color: #1e293b;
         }
         h2 {
             text-align: center;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #475569;
+            font-size: 12px;
+            margin-top: 0;
+        }
+        .meta {
+            margin: 14px 0;
+            font-size: 13px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
+            margin-top: 14px;
+            font-size: 12px;
         }
         table, th, td {
-            border: 1px solid black;
+            border: 1px solid #94a3b8;
         }
-        th, td {
-            padding: 8px;
+        th {
+            background-color: #f1f5f9;
+            padding: 7px;
+            text-align: center;
+        }
+        td {
+            padding: 6px;
             text-align: center;
         }
         .total {
-            margin-top: 20px;
+            margin-top: 18px;
             text-align: right;
         }
         .total th {
             text-align: left;
+            width: 65%;
         }
     </style>
 </head>
 <body>
 
-<h2>Supplier Payment Receipt</h2>
-<p>Customer ID: {{ customer_unique_id }}</p>
-<p>Period: {{ start_date }} to {{ end_date }}</p>
+<h2>{{ business_name }}</h2>
+<p class="subtitle">Supplier Payment Receipt</p>
+
+<div class="meta">
+    <p><strong>Customer:</strong> {{ customer_name }} (ID: {{ customer_unique_id }})</p>
+    <p><strong>Period:</strong> {{ start_date }} to {{ end_date }}</p>
+    <p><strong>Rate per Fat Unit:</strong> {{ rate_per_fat }}</p>
+</div>
 
 <table>
     <thead>
         <tr>
             <th>Date</th>
-            <th>AM Quantity</th>
+            <th>AM Qty (L)</th>
             <th>AM Fat %</th>
             <th>AM Amount</th>
-            <th>PM Quantity</th>
+            <th>PM Qty (L)</th>
             <th>PM Fat %</th>
             <th>PM Amount</th>
         </tr>
@@ -53,10 +77,10 @@
             <td>{{ entry.date }}</td>
             <td>{{ entry.am.quantity }}</td>
             <td>{{ entry.am.fat }}</td>
-            <td>{{ entry.am.amount }}</td>
+            <td>{{ entry.am.amount|floatformat:2 }}</td>
             <td>{{ entry.pm.quantity }}</td>
             <td>{{ entry.pm.fat }}</td>
-            <td>{{ entry.pm.amount }}</td>
+            <td>{{ entry.pm.amount|floatformat:2 }}</td>
         </tr>
         {% endfor %}
     </tbody>
@@ -65,19 +89,53 @@
 <div class="total">
     <table>
         <tr>
-            <th>Total AM Amount:</th>
-            <td>{{ total_am_amount }}</td>
+            <th>Total AM Amount</th>
+            <td>{{ total_am_amount|floatformat:2 }}</td>
         </tr>
         <tr>
-            <th>Total PM Amount:</th>
-            <td>{{ total_pm_amount }}</td>
+            <th>Total PM Amount</th>
+            <td>{{ total_pm_amount|floatformat:2 }}</td>
         </tr>
         <tr>
-            <th>Grand Total:</th>
-            <td>{{ grand_total }}</td>
+            <th>Gross Total</th>
+            <td>{{ grand_total|floatformat:2 }}</td>
+        </tr>
+        {% if total_advances > 0 %}
+        <tr>
+            <th>Less: Advances / Deductions</th>
+            <td>-{{ total_advances|floatformat:2 }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+            <th>Net Payable</th>
+            <td><strong>{{ net_payable|floatformat:2 }}</strong></td>
         </tr>
     </table>
 </div>
+
+{% if advances %}
+<div style="margin-top: 16px;">
+    <p><strong>Advances / Deductions Breakdown:</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Note</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for adv in advances %}
+            <tr>
+                <td>{{ adv.date }}</td>
+                <td>{{ adv.note|default:"Advance / Deduction" }}</td>
+                <td>{{ adv.amount|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
 
 </body>
 </html>

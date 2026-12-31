@@ -1,26 +1,38 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import "./Distributors.css";
+import ActionHub from "../components/ActionHub";
+import { GridIcon, PlusIcon, TrashIcon } from "../components/Icons";
 
-const Distributors = () => {
-  return (
-    <div>
-      <div className="navbar">
-        <h1>Milk Payment Management System</h1>
-        <Link to="/dashboard" className="logout">Back</Link>
-      </div>
-
-      <div className="content">
-        <h1>Edit Distributor Details</h1>
-        <p>Please choose an action:</p>
-
-        <div className="actions">
-          <Link to="/add-distributor" className="action-btn">Add Distributor Details</Link>
-          <Link to="/remove-distributor" className="action-btn">Remove Distributor Details</Link>
-        </div>
-      </div>
-    </div>
-  );
-};
+const Distributors = () => (
+  <ActionHub
+    title="Distributors"
+    subtitle="Record daily milk distribution entries or remove mistaken records"
+    cards={[
+      {
+        to: "/add-distributor",
+        title: "Add Distributor Entry",
+        description: "Log AM/PM milk quantity and fat percentage for a distributor.",
+        cta: "Add distributor entry",
+        icon: PlusIcon,
+        tone: "amber",
+      },
+      {
+        to: "/remove-distributor",
+        title: "Remove Distributor Entry",
+        description: "Delete a distributor record by ID, date, and session.",
+        cta: "Remove entry",
+        icon: TrashIcon,
+        tone: "rose",
+      },
+      {
+        to: "/bulk-entry",
+        title: "Bulk Session Grid",
+        description: "Enter AM/PM quantities and fat % for all distributors on one screen.",
+        cta: "Open bulk grid",
+        icon: GridIcon,
+        tone: "teal",
+      },
+    ]}
+  />
+);
 
 export default Distributors;

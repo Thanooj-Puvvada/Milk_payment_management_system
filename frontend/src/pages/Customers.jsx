@@ -1,29 +1,30 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import './Customers.css';
+import React from "react";
+import ActionHub from "../components/ActionHub";
+import { PlusIcon, UsersIcon } from "../components/Icons";
 
-const Customers = () => {
-  return (
-    <div>
-      {/* Navbar Section */}
-      <div className="navbar">
-        <h1>Milk Payment Management System</h1>
-        <Link to="/dashboard" className="logout">Back</Link>
-      </div>
-
-      {/* Content Section */}
-      <div className="content">
-        <h1>Edit Customers Details</h1>
-        <p>Please choose an action:</p>
-
-        {/* Actions (Add/Remove Supplier Details) */}
-        <div className="actions">
-          <Link to="/add-customers" className="action-btn">Add Customers Details</Link>
-          <Link to="/view-customers" className="action-btn">View Customers Details</Link>
-        </div>
-      </div>
-    </div>
-  );
-};
+const Customers = () => (
+  <ActionHub
+    title="Customers"
+    subtitle="Register new dairy members or browse and manage existing accounts"
+    cards={[
+      {
+        to: "/add-customers",
+        title: "Add Customer",
+        description: "Create a new customer profile with unique ID, name, and phone number.",
+        cta: "Add new customer",
+        icon: PlusIcon,
+        tone: "teal",
+      },
+      {
+        to: "/view-customers",
+        title: "View Customers",
+        description: "Search all registered customers and remove outdated accounts.",
+        cta: "Browse customer directory",
+        icon: UsersIcon,
+        tone: "blue",
+      },
+    ]}
+  />
+);
 
 export default Customers;

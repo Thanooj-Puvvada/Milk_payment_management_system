@@ -1,5 +1,10 @@
 # Ignore Python virtual environment
 venv/
+.env
+
+# Ignore Django collected static files
+backend/staticfiles/
+backend/db_backup_*.sqlite3
 
 # Ignore Python bytecode
 *.pyc

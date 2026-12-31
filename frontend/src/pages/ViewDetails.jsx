@@ -1,26 +1,30 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import "./ViewDetails.css";
+import ActionHub from "../components/ActionHub";
+import { FileTextIcon, SearchIcon } from "../components/Icons";
 
-const ViewDetails = () => {
-  return (
-    <div>
-      <div className="navbar">
-        <h1>Milk Payment Management System</h1>
-        <Link to="/dashboard" className="logout">Back</Link>
-      </div>
-
-      <div className="content">
-        <h1>View Milk Details</h1>
-        <p>Please choose an action:</p>
-
-        <div className="actions">
-          <Link to="/view-by-name" className="action-btn">View By Name</Link>
-          <Link to="/view-by-date" className="action-btn">View By Date</Link>
-        </div>
-      </div>
-    </div>
-  );
-};
+const ViewDetails = () => (
+  <ActionHub
+    title="View Records"
+    subtitle="Search milk collection history by customer ID or session date"
+    cards={[
+      {
+        to: "/view-by-name",
+        title: "View by Customer ID",
+        description: "Inspect a customer's supplier and distributor entries across a date range.",
+        cta: "Search by ID",
+        icon: SearchIcon,
+        tone: "violet",
+      },
+      {
+        to: "/view-by-date",
+        title: "View by Date & Session",
+        description: "Review all AM or PM milk collection records for a specific day.",
+        cta: "Search by date",
+        icon: FileTextIcon,
+        tone: "teal",
+      },
+    ]}
+  />
+);
 
 export default ViewDetails;
